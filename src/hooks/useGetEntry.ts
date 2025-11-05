@@ -2,11 +2,11 @@ import { AnimeFull } from "@/interfaces/type";
 import jikanApi from "@/lib/axios-client";
 import { useQuery } from "@tanstack/react-query";
 
-export function useGetAnime(id: number) {
+export function useGetEntry(id: number, type: "anime" | "manga" = "anime") {
   return useQuery<AnimeFull>({
-    queryKey: ["anime-detail", id],
+    queryKey: ["entry-detail", id],
     queryFn: async () => {
-      const { data } = await jikanApi.get(`/anime/${id}/full`);
+      const { data } = await jikanApi.get(`/${type}/${id}/full`);
       return data.data;
     },
     enabled: !!id,

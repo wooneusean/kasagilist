@@ -1,6 +1,7 @@
 "use client";
 
-import { useGetAnime } from "@/hooks/useGetAnime";
+import RelatedAnime from "@/components/main/AnimeDetail/RelatedAnime";
+import { useGetEntry } from "@/hooks/useGetEntry";
 import { useAppSelector } from "@/lib/redux/hooks";
 import { addToFavourites, removeFromFavourites } from "@/lib/redux/slice";
 import { getBestImageUrl } from "@/utils/anime";
@@ -19,7 +20,6 @@ import {
   Stack,
   Text,
   Title,
-  Tooltip,
 } from "@mantine/core";
 import {
   IconBuildingSkyscraper,
@@ -46,7 +46,7 @@ export default function AnimeDetailPage() {
   const dispatch = useDispatch();
   const favourites = useAppSelector((state) => state.app.favourites);
 
-  const { data, isLoading, isError } = useGetAnime(Number(id));
+  const { data, isLoading, isError } = useGetEntry(Number(id));
 
   if (isLoading)
     return (
@@ -372,18 +372,9 @@ export default function AnimeDetailPage() {
               {data.relations.map((rel) => (
                 <div key={rel.relation}>
                   <Text fw={500}>{rel.relation}</Text>
-                  <Group gap="xs" wrap="wrap" mt={4}>
+                  <Group gap="xs" wrap="wrap" align="start" mt={4}>
                     {rel.entry.map((entry) => (
-                      <Tooltip key={entry.mal_id} label={entry.name} withArrow>
-                        <Anchor
-                          href={entry.url}
-                          target="_blank"
-                          underline="hover"
-                          size="sm"
-                        >
-                          {entry.name}
-                        </Anchor>
-                      </Tooltip>
+                      <RelatedAnime key={entry.mal_id} data={entry} />
                     ))}
                   </Group>
                 </div>

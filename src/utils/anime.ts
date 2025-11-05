@@ -1,4 +1,4 @@
-import { AnimeImage, AnimeImageMap } from "@/interfaces/type";
+import { AnimeImageMap, ImageVariant } from "@/interfaces/type";
 
 export function getBestImageUrl(
   images: AnimeImageMap | null | undefined
@@ -9,7 +9,7 @@ export function getBestImageUrl(
   const formatPriority = ["webp", "jpg", "jpeg", "png"];
 
   // Define size priority
-  const sizePriority: (keyof AnimeImage)[] = [
+  const sizePriority: (keyof ImageVariant)[] = [
     "maximum_image_url",
     "large_image_url",
     "medium_image_url",

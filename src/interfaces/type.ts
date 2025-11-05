@@ -1,3 +1,6 @@
+// ---------------------------
+// Shared Structures
+// ---------------------------
 export interface PaginatedResponse<T> {
   pagination: PaginationMetadata;
   data: T[];
@@ -16,11 +19,49 @@ export interface PaginationCountMetadata {
   per_page: number;
 }
 
-export interface Anime {
+export interface MyAnimeListEntry {
+  mal_id: number;
+  type: "anime" | "manga";
+  name: string;
+  url: string;
+}
+
+export interface Title {
+  type: string;
+  title: string;
+}
+
+export interface ImageVariant {
+  image_url?: string;
+  small_image_url?: string;
+  medium_image_url?: string;
+  large_image_url?: string;
+  maximum_image_url?: string;
+}
+
+export interface AnimeImageMap {
+  [extension: string]: ImageVariant;
+}
+
+export interface PropDate {
+  day: number;
+  month: number;
+  year: number;
+}
+
+export interface DateRange {
+  from: PropDate;
+  to: PropDate;
+  string: string;
+}
+
+// ---------------------------
+// Base Media (shared between Anime & Manga)
+// ---------------------------
+export interface BaseMedia {
   mal_id: number;
   url: string;
   images: AnimeImageMap;
-  trailer: Trailer;
   approved: boolean;
   titles: Title[];
   title: string;
@@ -28,13 +69,7 @@ export interface Anime {
   title_japanese?: string;
   title_synonyms: string[];
   type: string;
-  source: string;
-  episodes: number;
   status: string;
-  airing: boolean;
-  aired: Aired;
-  duration: string;
-  rating: string;
   score?: number;
   scored_by: number;
   rank: number;
@@ -43,60 +78,15 @@ export interface Anime {
   favorites: number;
   synopsis: string;
   background: string;
-  season: string;
-  year: number;
-  broadcast: Broadcast;
-  producers: MyAnimeListEntry[];
-  licensors: MyAnimeListEntry[];
-  studios: MyAnimeListEntry[];
   genres: MyAnimeListEntry[];
   explicit_genres: MyAnimeListEntry[];
   themes: MyAnimeListEntry[];
   demographics: MyAnimeListEntry[];
 }
 
-export interface AnimeImageMap {
-  [extension: string]: AnimeImage;
-}
-
-export interface AnimeImage {
-  image_url?: string;
-  small_image_url?: string;
-  medium_image_url?: string;
-  large_image_url?: string;
-  maximum_image_url?: string;
-}
-
-export interface Trailer {
-  youtube_id: string;
-  url: string;
-  embed_url?: string;
-  images: AnimeImage;
-}
-
-export interface Title {
-  type: string;
-  title: string;
-}
-
-export interface Aired {
-  from: string;
-  to: string;
-  prop: Prop;
-  string: string;
-}
-
-export interface Prop {
-  from: Date;
-  to: Date;
-}
-
-export interface Date {
-  day: number;
-  month: number;
-  year: number;
-}
-
+// ---------------------------
+// Anime Types
+// ---------------------------
 export interface Broadcast {
   day: string;
   time: string;
@@ -104,23 +94,11 @@ export interface Broadcast {
   string: string;
 }
 
-export interface MyAnimeListEntry {
-  mal_id: number;
-  type: string;
-  name: string;
+export interface Trailer {
+  youtube_id: string;
   url: string;
-}
-
-export interface AnimeFull extends Anime {
-  relations: Relation[];
-  theme: Theme;
-  external: Link[];
-  streaming: Link[];
-}
-
-export interface Relation {
-  relation: string;
-  entry: MyAnimeListEntry[];
+  embed_url?: string;
+  images: ImageVariant;
 }
 
 export interface Theme {
@@ -131,4 +109,49 @@ export interface Theme {
 export interface Link {
   name: string;
   url: string;
+}
+
+export interface Anime extends BaseMedia {
+  source: string;
+  episodes: number;
+  airing: boolean;
+  aired: DateRange;
+  duration: string;
+  rating: string;
+  season: string;
+  year: number;
+  broadcast: Broadcast;
+  producers: MyAnimeListEntry[];
+  licensors: MyAnimeListEntry[];
+  studios: MyAnimeListEntry[];
+  trailer: Trailer;
+}
+
+export interface Relation {
+  relation: string;
+  entry: MyAnimeListEntry[];
+}
+
+export interface AnimeFull extends Anime {
+  relations: Relation[];
+  theme: Theme;
+  external: Link[];
+  streaming: Link[];
+}
+
+// ---------------------------
+// Manga Types
+// ---------------------------
+export interface Manga extends BaseMedia {
+  chapters: number;
+  volumes: number;
+  publishing: boolean;
+  published: DateRange;
+  authors: MyAnimeListEntry[];
+  serializations: MyAnimeListEntry[];
+}
+
+export interface MangaFull extends Manga {
+  relations: Relation[];
+  external: Link[];
 }
