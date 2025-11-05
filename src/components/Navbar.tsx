@@ -1,7 +1,9 @@
+import { setNavbarExpanded } from "@/lib/redux/slice";
 import { NavLink } from "@mantine/core";
 import { Icon, IconDeviceTv, IconHeart } from "@tabler/icons-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useDispatch } from "react-redux";
 
 type NavbarLink = {
   href: string;
@@ -12,6 +14,7 @@ type NavbarLink = {
 
 const Navbar = () => {
   const pathname = usePathname();
+  const dispatch = useDispatch();
 
   const links: NavbarLink[] = [
     {
@@ -34,6 +37,7 @@ const Navbar = () => {
 
         return (
           <NavLink
+            onClick={() => dispatch(setNavbarExpanded(false))}
             component={Link}
             href={href}
             key={href}
